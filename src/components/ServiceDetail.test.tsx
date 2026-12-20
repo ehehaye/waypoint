@@ -1,11 +1,8 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ResolvedService } from '../types';
+import { decodeQrSvg } from '../test/decodeQrSvg';
 import { ServiceDetail } from './ServiceDetail';
-
-vi.mock('antd', () => ({
-  QRCode: ({ value }: { value: string }) => <div data-testid="qr" data-value={value} />,
-}));
 
 const service: ResolvedService = {
   id: 'openlist',
@@ -38,7 +35,7 @@ describe('ServiceDetail', () => {
     const link = screen.getByRole('link', { name: /192\.0\.2\.11:5244/ });
     expect(link).toHaveAttribute('href', 'http://192.0.2.11:5244');
     expect(link).toHaveAttribute('target', '_blank');
-    expect(screen.getByTestId('qr')).toHaveAttribute('data-value', 'http://192.0.2.11:5244');
+    expect(decodeQrSvg(screen.getByRole('img'))).toBe('http://192.0.2.11:5244');
     expect(screen.getByText('连接正常')).toBeInTheDocument();
   });
 

@@ -2,10 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
-
-vi.mock('antd', () => ({
-  QRCode: ({ value }: { value: string }) => <div data-testid="qr" data-value={value} />,
-}));
+import { decodeQrSvg } from './test/decodeQrSvg';
 
 const config = [
   {
@@ -46,7 +43,9 @@ describe('App', () => {
 
     const wanLink = await screen.findByRole('link', { name: /service\.example\.com:5244/ });
     expect(wanLink).toHaveAttribute('href', 'http://service.example.com:5244');
-    expect(screen.getByTestId('qr')).toHaveAttribute('data-value', 'http://service.example.com:5244');
+    expect(decodeQrSvg(screen.getByRole('img'))).toBe(
+      'http://service.example.com:5244',
+    );
   });
 
   it('switches selected service', async () => {
@@ -63,7 +62,7 @@ describe('App', () => {
       'href',
       'http://192.0.2.151:5001',
     );
-    expect(screen.getByTestId('qr')).toHaveAttribute('data-value', 'http://192.0.2.151:5001');
+    expect(decodeQrSvg(screen.getByRole('img'))).toBe('http://192.0.2.151:5001');
   });
 
   it('probes services and shows connectivity status', async () => {

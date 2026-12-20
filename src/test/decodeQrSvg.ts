@@ -4,7 +4,7 @@ const RUN = /M(\d+)[,\s]\s*(\d+)\s*h(\d+)v1H\d+z/g;
 const QUIET_ZONE = 4;
 const SCALE = 4;
 
-export function decodeQrSvg(svg: SVGElement) {
+export function decodeQrSvg(svg: Element) {
   const viewBox = svg.getAttribute('viewBox');
   const paths = svg.querySelectorAll('path');
   if (!viewBox || paths.length < 2) return undefined;

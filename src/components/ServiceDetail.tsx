@@ -1,10 +1,10 @@
-import { QRCode } from 'antd';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ResolvedService } from '../types';
 import { copyText } from '../utils/clipboard';
 import type { ProbeStatus } from '../utils/probe';
 import { STATUS_LABELS } from '../utils/probe';
 import { CopyIcon, ExternalIcon } from './icons';
+import { QrCode } from './QrCode';
 
 interface ServiceDetailProps {
   service?: ResolvedService;
@@ -73,14 +73,7 @@ export function ServiceDetail({ service, status = 'checking', error }: ServiceDe
         </button>
       </div>
       <div className="qr-frame">
-        <QRCode
-          type="svg"
-          value={service.url}
-          size={208}
-          color="#101218"
-          bgColor="#ffffff"
-          bordered={false}
-        />
+        <QrCode value={service.url} size={208} color="#101218" bgColor="#ffffff" />
       </div>
       <p className="hint">{copied ? '链接已复制到剪贴板' : '手机扫码，或点击链接直接打开'}</p>
     </section>
