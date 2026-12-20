@@ -15,6 +15,7 @@ function App() {
   const { services, error, loading, reload: reloadServices } = useServices();
 
   const resolved = useMemo(() => resolveServices(services, lan), [services, lan]);
+  const hasDualNetwork = services.some((service) => service.wan);
   const active = resolved.find((service) => service.id === selectedId) ?? resolved[0];
   const { statuses, refresh: refreshStatuses } = useServiceStatuses(resolved);
 
@@ -27,7 +28,13 @@ function App() {
 
   return (
     <div className="page">
-      <TopBar lan={lan} onLanChange={setLan} onRefresh={handleRefresh} refreshing={refreshing} />
+      <TopBar
+        lan={lan}
+        onLanChange={setLan}
+        onRefresh={handleRefresh}
+        refreshing={refreshing}
+        showNetToggle={hasDualNetwork}
+      />
       <main className="workspace">
         <ServiceList
           services={resolved}
