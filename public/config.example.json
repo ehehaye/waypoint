@@ -1,0 +1,13 @@
+[
+  {
+    "id": "example",
+    "label": "示例服务",
+    "lan": "http://192.0.2.10:8080",
+    "wan": "https://service.example.com"
+  },
+  {
+    "id": "router",
+    "label": "路由器",
+    "lan": "http://192.0.2.1"
+  }
+]
